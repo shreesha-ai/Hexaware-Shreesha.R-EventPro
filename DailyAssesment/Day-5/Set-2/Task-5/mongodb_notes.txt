@@ -1,0 +1,8 @@
+# Why Customer Activity Logs Are Better in MongoDB
+
+1. Flexible structure: Different activity events can contain different fields.
+2. High-volume storage: MongoDB supports storing large numbers of activity documents.
+3. Capped collection: Automatically maintains a fixed storage limit and removes older documents when the limit is reached.
+4. Efficient queries: Customer activity can be filtered and sorted by timestamp.
+
+MongoDB is suitable for customer activity logs because they are semi-structured, frequently generated and can have different event details.

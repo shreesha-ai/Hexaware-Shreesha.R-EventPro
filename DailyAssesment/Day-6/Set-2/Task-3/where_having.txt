@@ -1,0 +1,47 @@
+# WHERE vs HAVING in SQL
+
+## 1. WHERE Clause
+- WHERE filters individual rows before grouping.
+- It is used to apply conditions to records.
+- Aggregate functions like SUM(), COUNT(), and AVG() cannot normally be used directly in WHERE.
+
+## 2. HAVING Clause
+- HAVING filters grouped records after GROUP BY.
+- It is used to apply conditions on aggregate results.
+- Aggregate functions can be used in HAVING.
+
+## 3. Example Query
+
+```sql
+USE InsuranceDB;
+
+SELECT
+    agent_id,
+    COUNT(policy_id) AS total_policies,
+    SUM(premium_amount) AS total_premium
+FROM policies
+WHERE status = 'Active'
+GROUP BY agent_id
+HAVING COUNT(policy_id) > 1;
+```
+
+## 4. Explanation
+- WHERE status = 'Active' filters only active policies before grouping.
+- GROUP BY agent_id groups policies by agent.
+- COUNT(policy_id) counts policies for each agent.
+- SUM(premium_amount) calculates the total premium.
+- HAVING COUNT(policy_id) > 1 displays agents having more than one active policy.
+
+## 5. Difference
+
+WHERE vs HAVING
+
+1. WHERE:
+   - Filters individual rows.
+   - Executes before GROUP BY.
+   - Used for row-level conditions.
+
+2. HAVING:
+   - Filters grouped records.
+   - Executes after GROUP BY.
+   - Used with aggregate functions like COUNT(), SUM(), AVG().

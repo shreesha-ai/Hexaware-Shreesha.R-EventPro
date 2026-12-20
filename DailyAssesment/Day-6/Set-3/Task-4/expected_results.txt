@@ -1,0 +1,166 @@
+# Telecom Usage and Billing Reporting – Expected Results
+
+## TASK 1: SQL REPORTS
+
+### Query 1: Total Call Minutes per Plan
+
+Purpose: Calculate the total call duration for each plan.
+
+| Plan | Total Call Minutes |
+|---|---:|
+| Premium | 120 |
+| Standard | 65 |
+| Unlimited | 60 |
+| Basic | 47 |
+
+### Query 2: Subscribers Exceeding Their Data Limit
+
+Purpose: Identify subscribers whose total data usage exceeds their plan limit.
+
+| Subscriber ID | Name | Plan | Data Limit (GB) | Data Used (GB) |
+|---:|---|---|---:|---:|
+| 3 | Karthik | Premium | 10 | 11 |
+
+### Query 3: Month-wise Revenue
+
+Purpose: Calculate monthly revenue from paid invoices.
+
+| Month | Revenue |
+|---|---:|
+| 2026-11 | 598 |
+| 2026-12 | 1598 |
+
+### Query 4: Invoices Overdue by More Than 15 Days
+
+Purpose: Identify unpaid invoices overdue by more than 15 days.
+
+As of 19-Dec-2026:
+
+| Invoice ID | Subscriber ID | Due Date | Amount | Overdue Days |
+|---:|---:|---|---:|---:|
+| 1003 | 3 | 2026-11-15 | 599 | 34 |
+
+### Query 5: Subscribers with No Usage
+
+Purpose: Find subscribers who have no call records.
+
+| Subscriber ID | Subscriber Name |
+|---:|---|
+| 8 | Anu |
+| 9 | Vijay |
+
+### Query 6: Average Revenue per User (ARPU) by Circle
+
+Purpose: Calculate paid invoice revenue divided by the number of subscribers in each circle.
+
+| Circle | ARPU |
+|---|---:|
+| Chennai | 266.00 |
+| Coimbatore | 466.00 |
+| Madurai | 0.00 |
+
+### Query 7: Plan Popularity
+
+Purpose: Count the number of subscribers using each plan.
+
+| Plan | Subscriber Count |
+|---|---:|
+| Basic | 3 |
+| Standard | 2 |
+| Premium | 2 |
+| Unlimited | 2 |
+
+### Query 8: Top 10 Data Consumers
+
+Purpose: Display subscribers ranked by total data usage.
+
+| Subscriber ID | Name | Data Used (GB) |
+|---:|---|---:|
+| 3 | Karthik | 11.00 |
+| 5 | Ravi | 8.00 |
+| 7 | Suresh | 4.00 |
+| 2 | Priya | 3.50 |
+| 1 | Arun | 1.50 |
+| 4 | Divya | 1.00 |
+| 6 | Meena | 0.50 |
+
+---
+
+## TASK 2: STRING AND DATE FUNCTIONS
+
+Purpose: Format invoice numbers and calculate invoice due-date status.
+
+Functions used:
+- CONCAT() – Combine text.
+- LPAD() – Add leading zeros.
+- UPPER() – Convert text to uppercase.
+- DATEDIFF() – Calculate the difference between dates.
+- CASE – Determine invoice status.
+- DATE_FORMAT() – Format dates.
+
+Example formatted invoice numbers:
+
+| Invoice ID | Formatted Invoice Number |
+|---:|---|
+| 1001 | INV-001001 |
+| 1002 | INV-001002 |
+| 1003 | INV-001003 |
+
+Expected due-date status as of 19-Dec-2026:
+
+| Invoice ID | Payment Status | Due Date Status |
+|---:|---|---|
+| 1001 | Paid | Paid |
+| 1002 | Paid | Paid |
+| 1003 | Unpaid | Overdue |
+| 1004 | Unpaid | Overdue |
+| 1005 | Paid | Paid |
+| 1006 | Unpaid | Overdue |
+| 1007 | Paid | Paid |
+| 1008 | Unpaid | Not Due |
+
+---
+
+## TASK 3: NULL BEHAVIOR
+
+Purpose: Demonstrate how SUM() and AVG() handle missing usage records.
+
+There are 9 subscribers, but only 7 have usage records. Anu and Vijay have no usage records.
+
+Expected behavior:
+
+- SUM() ignores NULL values.
+- AVG() ignores NULL values.
+- COALESCE() replaces NULL with zero.
+- COUNT(column) ignores NULL values.
+- COUNT(*) counts all rows.
+
+---
+
+## TASK 5: MONGODB AGGREGATION REPORTS
+
+The usage-events collection will contain sample usage events.
+
+### Pipeline 1: Hourly Usage
+
+Purpose: Calculate total data usage grouped by hour.
+
+Expected output: Hour-wise usage totals based on the inserted usage events.
+
+### Pipeline 2: Average Session Length
+
+Purpose: Calculate the average duration of usage sessions.
+
+Expected output: Average session duration in minutes.
+
+### Pipeline 3: Busiest Cell Tower
+
+Purpose: Identify the cell tower with the highest number of usage events.
+
+Expected output: Cell tower names ranked by event count.
+
+---
+
+## CONCLUSION
+
+The telecom reporting project demonstrates SQL joins, grouping, aggregate functions, date functions, string functions, NULL handling, and MongoDB aggregation pipelines.

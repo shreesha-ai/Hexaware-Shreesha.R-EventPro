@@ -1,0 +1,49 @@
+# Join Selection Notes – Bank Loan Portfolio
+
+## 1. INNER JOIN
+Returns only matching records from both tables.
+
+**Usage:** Display loan details along with customer and branch information.
+
+## 2. LEFT JOIN
+Returns all records from the left table and matching records from the right table.
+
+**Usage:** Identify branches that do not have any loans.
+
+## 3. RIGHT JOIN
+Returns all records from the right table and matching records from the left table.
+
+**Usage:** Retrieve all records from the right-side table, including those without matching records.
+
+## 4. SELF JOIN
+Joins a table with itself using different aliases.
+
+**Usage:** Identify guarantors who are also borrowers.
+
+## 5. CROSS JOIN
+Returns every possible combination of rows from two tables.
+
+**Usage:** Generate combinations of branches and loan statuses.
+
+## 6. FULL OUTER JOIN
+Returns matching and non-matching records from both tables.
+
+**Usage:** Retrieve all records from both tables, whether matching or not.
+
+**Note:** MySQL does not directly support FULL OUTER JOIN. It can be simulated using LEFT JOIN and RIGHT JOIN with UNION.
+
+## 7. SUBQUERIES
+A query written inside another SQL query.
+
+**Usage:** Compare customer loan exposure with branch average loan exposure.
+
+## 8. EXISTS AND NOT EXISTS
+- EXISTS checks whether matching records are available.
+- NOT EXISTS checks whether matching records are unavailable.
+
+**Usage:** Find customers who have loans but no repayments in the last 60 days.
+
+## 9. MONGODB $lookup
+Performs a join between MongoDB collections.
+
+**Usage:** Combine loan, customer, and repayment information.

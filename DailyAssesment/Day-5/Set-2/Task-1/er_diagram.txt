@@ -1,0 +1,38 @@
+# ER Diagram – Bank Branch Accounts
+
+CUSTOMERS
+- CustomerID (PK)
+- CustomerName
+- CustomerAddress
+
+BRANCHES
+- BranchID (PK)
+- BranchName
+
+MANAGERS
+- ManagerID (PK)
+- ManagerName
+- BranchID (FK)
+
+ACCOUNTS
+- AccountID (PK)
+- AccountNumber (UNIQUE)
+- CustomerID (FK)
+- BranchID (FK)
+- ManagerID (FK)
+- AccountType
+- Balance
+- OpenedDate
+
+ACTIVITY_LOGS
+- LogID (PK)
+- AccountID (FK)
+- LastTransactionText
+
+## Relationships
+
+- Customers 1 : Many Accounts
+- Branches 1 : Many Accounts
+- Branches 1 : Many Managers
+- Managers 1 : Many Accounts
+- Accounts 1 : Many Activity Logs

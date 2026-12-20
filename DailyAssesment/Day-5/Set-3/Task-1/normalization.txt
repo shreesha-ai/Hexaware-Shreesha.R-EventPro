@@ -1,0 +1,58 @@
+# Hospital Patient Records – Normalization
+
+## Original Table
+
+Patient Name, Patient Address, Doctor Name, Department, Visit Date, Diagnosis, Prescription, Bill Amount, Notes.
+
+## Problems in the Original Table
+
+1. Patient details are repeated for every visit.
+2. Doctor and department details are repeated.
+3. Updating an address or department requires changing multiple rows.
+4. Deleting a visit may accidentally remove patient or doctor information.
+5. New patient or doctor information cannot be stored easily without a visit.
+
+## Normalization Steps
+
+### 1NF – First Normal Form
+
+- Each column contains atomic values.
+- Each row represents one patient visit.
+- Every visit has a unique VisitID.
+
+### 2NF – Second Normal Form
+
+- All non-key attributes depend on the complete primary key.
+- Patient information is separated into the Patient table.
+- Doctor information is separated into the Doctor table.
+- Visit-specific information remains in the Visit table.
+
+### 3NF – Third Normal Form
+
+- No non-key attribute depends on another non-key attribute.
+- Department details are separated into the Department table.
+- Billing information is separated into the Billing table.
+- Each table stores information about one entity.
+
+## Final Tables
+
+1. Patient(PatientID PK, PatientName, PatientAddress)
+2. Department(DepartmentID PK, DepartmentName)
+3. Doctor(DoctorID PK, DoctorName, DepartmentID FK)
+4. Visit(VisitID PK, PatientID FK, DoctorID FK, VisitDate, Diagnosis, Prescription, ClinicalNotes, Status)
+5. Billing(BillID PK, VisitID FK, BillAmount)
+
+## Primary Keys
+
+- Patient: PatientID
+- Department: DepartmentID
+- Doctor: DoctorID
+- Visit: VisitID
+- Billing: BillID
+
+## Foreign Keys
+
+- Doctor.DepartmentID references Department.DepartmentID.
+- Visit.PatientID references Patient.PatientID.
+- Visit.DoctorID references Doctor.DoctorID.
+- Billing.VisitID references Visit.VisitID.

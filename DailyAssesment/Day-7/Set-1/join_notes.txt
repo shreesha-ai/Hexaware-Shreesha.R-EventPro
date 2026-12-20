@@ -1,0 +1,80 @@
+# SQL JOIN Types – Notes
+
+## 1. INNER JOIN
+Returns only matching records from both tables.
+
+Example:
+```sql
+SELECT *
+FROM customers c
+INNER JOIN shipments s
+ON c.customer_id = s.customer_id;
+```
+
+## 2. LEFT JOIN
+Returns all records from the left table and matching records from the right table. If there is no match, NULL is returned.
+
+Example:
+```sql
+SELECT *
+FROM hubs h
+LEFT JOIN shipments s
+ON h.hub_id = s.hub_id;
+```
+
+## 3. RIGHT JOIN
+Returns all records from the right table and matching records from the left table. If there is no match, NULL is returned.
+
+Example:
+```sql
+SELECT *
+FROM shipments s
+RIGHT JOIN hubs h
+ON s.hub_id = h.hub_id;
+```
+
+## 4. FULL OUTER JOIN
+Returns all records from both tables, including matching and non-matching records.
+
+MySQL does not directly support FULL OUTER JOIN. It can be simulated using LEFT JOIN and RIGHT JOIN with UNION.
+
+Example:
+```sql
+SELECT *
+FROM customers c
+LEFT JOIN shipments s
+ON c.customer_id = s.customer_id
+
+UNION
+
+SELECT *
+FROM customers c
+RIGHT JOIN shipments s
+ON c.customer_id = s.customer_id;
+```
+
+## 5. SELF JOIN
+A table is joined with itself to compare related rows.
+
+Example:
+```sql
+SELECT
+    e.employee_name AS employee,
+    m.employee_name AS supervisor
+FROM employees e
+LEFT JOIN employees m
+ON e.supervisor_id = m.employee_id;
+```
+
+## 6. CROSS JOIN
+Returns every possible combination of rows from two tables.
+
+Example:
+```sql
+SELECT *
+FROM customers
+CROSS JOIN carriers;
+```
+
+## Conclusion
+JOINs are used to retrieve related data from multiple tables. Different JOIN types are selected depending on whether matching or non-matching records are required.

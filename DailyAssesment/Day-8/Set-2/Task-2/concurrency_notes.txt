@@ -1,0 +1,74 @@
+# Airline Seat Booking – Concurrency Testing
+
+## Objective
+To test what happens when two customers try to book the same seat at the same time.
+
+## Test Setup
+Use two separate MySQL Workbench connections (Session 1 and Session 2).
+
+Test with seat ID 8, which is initially Available.
+
+## Session 1
+```sql
+USE AirlineBookingDB;
+SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED;
+
+START TRANSACTION;
+
+SELECT * FROM seats
+WHERE seat_id = 8
+FOR UPDATE;
+
+UPDATE seats
+SET seat_status = 'Booked'
+WHERE seat_id = 8
+AND seat_status = 'Available';
+
+-- Keep this transaction open.
+```
+
+## Session 2
+```sql
+USE AirlineBookingDB;
+SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED;
+
+START TRANSACTION;
+
+SELECT * FROM seats
+WHERE seat_id = 8
+FOR UPDATE;
+```
+
+Session 2 waits until Session 1 finishes.
+
+Now execute in Session 1:
+```sql
+INSERT INTO bookings
+(flight_id, passenger_id, seat_id, fare, booking_date)
+VALUES (3, 102, 8, 6500, NOW());
+
+COMMIT;
+```
+
+Then Session 2 continues. It sees the seat as Booked. Do not insert another booking. Execute:
+```sql
+ROLLBACK;
+```
+
+## SERIALIZABLE Test
+Repeat the test using:
+```sql
+SET SESSION TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+```
+
+Use a fresh available seat for another test.
+
+## Observation
+- READ COMMITTED allows committed data to be read.
+- SERIALIZABLE provides stricter transaction isolation.
+- `SELECT ... FOR UPDATE` locks the selected seat while the transaction is active.
+- The second session waits for the first transaction to finish.
+- The unique constraint on `bookings.seat_id` prevents duplicate bookings.
+
+## Conclusion
+Only one customer can successfully book a particular seat. Transactions, row-level locking, and unique constraints help prevent duplicate seat bookings.

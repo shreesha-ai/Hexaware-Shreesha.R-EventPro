@@ -1,0 +1,5 @@
+# Three Assumptions
+
+1. Each patient can have multiple hospital visits.
+2. Each doctor belongs to one department, and a department can have multiple doctors.
+3. Each visit has one billing record, and the bill amount cannot be negative.

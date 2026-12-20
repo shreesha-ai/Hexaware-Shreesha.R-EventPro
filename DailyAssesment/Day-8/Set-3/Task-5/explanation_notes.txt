@@ -1,0 +1,34 @@
+# MongoDB Transactions vs Single-Document Atomic Updates
+
+## 1. Single-Document Atomic Updates
+
+MongoDB supports atomic updates on a single document.
+
+The `$inc` operator can decrease stock safely.
+
+Example:
+```javascript
+db.products.updateOne(
+    { product_id: 1, stock: { $gte: 2 } },
+    { $inc: { stock: -2 } }
+)
+```
+
+The stock condition prevents stock from becoming negative.
+
+## 2. When Transactions Are Required
+
+Transactions are required when multiple documents or collections must be updated together.
+
+For example, placing an order may require:
+- Decreasing product stock.
+- Inserting an order document.
+- Inserting order-item documents.
+
+If one operation fails, all changes can be rolled back.
+
+## 3. Conclusion
+
+Single-document atomic updates are sufficient when only one product document needs to be modified.
+
+Multi-document transactions are required when stock, order, and order-item documents must remain consistent as one operation.

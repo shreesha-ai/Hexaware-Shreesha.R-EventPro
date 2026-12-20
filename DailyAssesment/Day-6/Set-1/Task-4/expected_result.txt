@@ -1,0 +1,74 @@
+DAY-6 SQL ASSIGNMENT
+EXPECTED RESULT SETS
+
+TASK 1: RETAIL SALES REPORTING
+
+Query 1: Top 5 Products by Revenue
+Laptop          100000.00
+Mobile           60000.00
+Shoes            10000.00
+Watch             9000.00
+Rice Cooker       7500.00
+
+Query 2: Month-wise Sales
+2026-01         134000.00
+2026-02          18000.00
+2026-03          14500.00
+2026-04          20000.00
+
+Query 3: Customers with More Than 3 Orders
+Arun    4
+
+Query 4: Average Basket Value per City
+Chennai       26666.67
+Coimbatore    18900.00
+Pollachi       6000.00
+
+Query 5: Orders Without Payment
+103
+104
+108
+110
+
+Query 6: Customers with No Orders
+6    Meena    Pollachi
+
+Query 7: Product Category Revenue Share
+Electronics       160000.00    85.79%
+Fashion            19000.00    10.19%
+Home Appliances     7500.00     4.02%
+
+Query 8: Day with Highest Sales
+2026-01-05    80000.00
+
+
+TASK 2: SQL FUNCTIONS
+
+Expected rows: 10
+
+Functions used:
+UPPER()
+CONCAT()
+DATEDIFF()
+FORMAT()
+ROUND()
+
+Results should contain customer details, order dates,
+days since order, formatted amount and total amount.
+
+
+TASK 3: NULL BEHAVIOUR
+
+Query 1:
+COUNT(*)             = 6
+COUNT(payment_id)    = 6
+COUNT(order_id)      = 6
+
+Query 2:
+AVG(quantity)        = 1.5455
+COUNT(*)             = 11
+COUNT(quantity)      = 11
+
+Query 3:
+COUNT(*)             = 6
+COUNT(city)          = 6

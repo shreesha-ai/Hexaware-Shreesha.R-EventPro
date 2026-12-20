@@ -1,0 +1,154 @@
+# Insurance Policy Reporting – Expected Results
+
+## TASK 1: SQL REPORTS
+
+### Query 1: Policies Expiring in the Next 30 Days
+
+Expected policies as of 19-Dec-2026:
+
+| Policy ID | Customer ID | Product | Expiry Date |
+|---|---:|---|---|
+| 105 | 4 | Life | 2026-12-20 |
+| 103 | 2 | Motor | 2026-12-25 |
+| 109 | 8 | Motor | 2027-01-05 |
+| 101 | 1 | Health | 2027-01-10 |
+
+Total records: 4
+
+### Query 2: Premium Collected per Product
+
+| Product | Total Premium |
+|---|---:|
+| Life | 60000 |
+| Health | 48000 |
+| Motor | 24500 |
+
+### Query 3: Customers with More Than One Active Policy
+
+| Customer ID | Customer Name | Active Policies |
+|---|---|---:|
+| 1 | Arun | 2 |
+| 2 | Priya | 2 |
+
+### Query 4: Claim Ratio per Product
+
+| Product | Total Claims | Claim Amount | Premium | Claim Ratio (%) |
+|---|---:|---:|---:|---:|
+| Motor | 3 | 7500 | 24500 | 30.61 |
+| Life | 2 | 13000 | 60000 | 21.67 |
+| Health | 2 | 9000 | 48000 | 18.75 |
+
+### Query 5: Policies Without Claims
+
+| Policy ID | Customer ID | Product |
+|---|---:|---|
+| 102 | 1 | Life |
+| 107 | 6 | Health |
+| 110 | 2 | Health |
+
+Total records: 3
+
+### Query 6: Average Premium by Age Band
+
+| Age Band | Average Premium |
+|---|---:|
+| 50 and above | 17500.00 |
+| 30-49 | 13333.33 |
+| Below 30 | 8750.00 |
+
+### Query 7: Monthly New Policies
+
+| Month | New Policies |
+|---|---:|
+| 2025-12 | 1 |
+| 2026-01 | 1 |
+| 2026-02 | 1 |
+| 2026-03 | 1 |
+| 2026-04 | 1 |
+| 2026-05 | 1 |
+| 2026-06 | 1 |
+| 2026-07 | 1 |
+| 2026-08 | 1 |
+| 2026-09 | 1 |
+
+Total policies: 10
+
+### Query 8: Top Agents by Premium Collected
+
+| Agent ID | Total Premium |
+|---|---:|
+| 502 | 49000 |
+| 501 | 42000 |
+| 503 | 25000 |
+| 504 | 16500 |
+
+## TASK 2: SQL FUNCTIONS
+
+### 1. DATE_ADD()
+Calculates the renewal date by adding one year to the policy start date.
+
+### 2. DATEDIFF()
+Calculates the difference between policy end date and policy start date in days.
+
+### 3. CASE
+Categorizes customers based on their age:
+
+- Young: Below 30
+- Middle Aged: 30-49
+- Senior: 50 and above
+
+### 4. String Functions
+
+- CONCAT(): Joins multiple strings.
+- RIGHT(): Extracts the last three characters of a policy number.
+- UPPER(): Converts product names into uppercase.
+
+Example masked policy numbers:
+
+- 101 → XXXXXX101
+- 102 → XXXXXX102
+- 103 → XXXXXX103
+
+## TASK 3: WHERE vs HAVING
+
+### WHERE
+- Filters individual rows before grouping.
+- Used for row-level conditions.
+- Executes before GROUP BY.
+- Aggregate functions cannot normally be used directly in WHERE.
+
+### HAVING
+- Filters grouped records after GROUP BY.
+- Used for aggregate conditions.
+- Supports aggregate functions such as COUNT(), SUM(), and AVG().
+
+### Example Query
+
+```sql
+SELECT
+    agent_id,
+    COUNT(policy_id) AS total_policies,
+    SUM(premium_amount) AS total_premium
+FROM policies
+WHERE status = 'Active'
+GROUP BY agent_id
+HAVING COUNT(policy_id) > 1;
+```
+
+### Expected Output
+
+| Agent ID | Total Policies | Total Premium |
+|---|---:|---:|
+| 501 | 2 | 34000 |
+| 502 | 2 | 29000 |
+
+Explanation:
+- WHERE filters only active policies.
+- GROUP BY groups policies by agent.
+- COUNT() counts policies for each agent.
+- SUM() calculates the total premium.
+- HAVING displays agents with more than one active policy.
+
+## CONCLUSION
+
+This assignment demonstrates SQL joins, aggregate functions, date functions, string functions, CASE expressions, WHERE and HAVING clauses, and insurance reporting techniques.

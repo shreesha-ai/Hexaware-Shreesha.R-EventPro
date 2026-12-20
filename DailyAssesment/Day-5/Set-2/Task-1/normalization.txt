@@ -1,0 +1,61 @@
+# Bank Branch Accounts – Normalization
+
+## Original Spreadsheet Columns
+
+Customer Name, Customer Address, Account Number, Account Type, Branch, Relationship Manager, Balance, Last Transaction Text.
+
+## Problems in the Original Table
+
+1. Customer address is repeated for every account belonging to the same customer.
+2. Branch details are repeated across multiple accounts.
+3. Relationship manager details are repeated.
+4. Updating customer or branch information in multiple rows may cause inconsistencies.
+5. Deleting the only account of a customer may accidentally remove customer information.
+
+## Normalization
+
+### 1NF – First Normal Form
+
+- Each column contains atomic values.
+- Each row represents one account.
+- Account Number uniquely identifies an account.
+
+### 2NF – Second Normal Form
+
+- All non-key attributes depend on the complete candidate key.
+- Customer, branch and manager details are separated into their own tables.
+- Account information is stored separately.
+
+### 3NF – Third Normal Form
+
+- No non-key attribute depends on another non-key attribute.
+- Customer address is stored in Customers.
+- Branch name is stored in Branches.
+- Relationship manager details are stored in Managers.
+
+### BCNF – Boyce-Codd Normal Form
+
+- Every determinant in the functional dependencies must be a candidate key.
+- The final tables use primary keys and unique identifiers for their respective entities.
+
+## Final Tables
+
+1. Customers(CustomerID PK, CustomerName, CustomerAddress)
+2. Branches(BranchID PK, BranchName)
+3. Managers(ManagerID PK, ManagerName, BranchID FK)
+4. Accounts(AccountID PK, AccountNumber UNIQUE, CustomerID FK, BranchID FK, ManagerID FK, AccountType, Balance, OpenedDate)
+5. ActivityLogs(LogID PK, AccountID FK, LastTransactionText)
+
+## Candidate Keys
+
+- Customers: CustomerID
+- Branches: BranchID
+- Managers: ManagerID
+- Accounts: AccountID and AccountNumber
+- ActivityLogs: LogID
+
+## Composite Key
+
+For a customer's accounts, (CustomerID, AccountType) is NOT guaranteed to be unique. Therefore, it is not a valid candidate key.
+
+The final relational design uses single-column primary keys and a unique AccountNumber.

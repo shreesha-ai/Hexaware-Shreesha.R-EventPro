@@ -1,0 +1,102 @@
+# Subqueries vs Joins
+
+## Query 1: Customers Who Have at Least One Shipment
+
+### Using Subquery (EXISTS)
+
+```sql
+SELECT
+    c.customer_id,
+    c.customer_name
+FROM customers c
+WHERE EXISTS (
+    SELECT 1
+    FROM shipments sh
+    WHERE sh.customer_id = c.customer_id
+);
+```
+
+### Using JOIN
+
+```sql
+SELECT DISTINCT
+    c.customer_id,
+    c.customer_name
+FROM customers c
+INNER JOIN shipments sh
+    ON c.customer_id = sh.customer_id;
+```
+
+### Expected Output
+
+| customer_id | customer_name |
+|---|---|
+| 1 | Arun |
+| 2 | Priya |
+| 3 | Karthik |
+| 4 | Divya |
+| 5 | Ravi |
+| 6 | Meena |
+
+---
+
+## Query 2: Carriers Whose Average Transit Time Is Above the Overall Average
+
+### Using Subquery
+
+```sql
+SELECT
+    ca.carrier_id,
+    ca.carrier_name,
+    AVG(DATEDIFF(sh.delivery_date, sh.shipment_date)) AS average_transit_days
+FROM carriers ca
+INNER JOIN shipments sh
+    ON ca.carrier_id = sh.carrier_id
+GROUP BY ca.carrier_id, ca.carrier_name
+HAVING AVG(DATEDIFF(sh.delivery_date, sh.shipment_date)) >
+(
+    SELECT AVG(DATEDIFF(delivery_date, shipment_date))
+    FROM shipments
+);
+```
+
+### Using JOIN
+
+```sql
+SELECT
+    ca.carrier_id,
+    ca.carrier_name,
+    AVG(DATEDIFF(sh.delivery_date, sh.shipment_date)) AS average_transit_days
+FROM carriers ca
+INNER JOIN shipments sh
+    ON ca.carrier_id = sh.carrier_id
+CROSS JOIN (
+    SELECT AVG(DATEDIFF(delivery_date, shipment_date)) AS overall_average
+    FROM shipments
+) AS overall
+GROUP BY ca.carrier_id, ca.carrier_name, overall.overall_average
+HAVING AVG(DATEDIFF(sh.delivery_date, sh.shipment_date)) >
+       overall.overall_average;
+```
+
+### Expected Output
+
+| carrier_id | carrier_name | average_transit_days |
+|---:|---|---:|
+| 2 | Delhivery | 3.75 |
+| 3 | DTDC | 2.67 |
+
+*Note: Transit days are calculated as the difference between shipment date and delivery date. They are used as a proxy because the sample table does not contain a separate expected delivery date.*
+
+---
+
+## Explanation: Subqueries vs Joins
+
+1. A subquery is a query written inside another SQL query.
+2. A JOIN combines rows from two or more tables using a related column.
+3. EXISTS checks whether matching records are available.
+4. JOIN is useful when we need columns from multiple tables.
+5. Subqueries can make complex conditions easier to understand.
+6. JOINs can make relationships between tables clearer and may be easier to optimize in some cases.
+
+**Conclusion:** Both subqueries and JOINs can solve similar problems. The choice depends on readability, requirements, and query performance.

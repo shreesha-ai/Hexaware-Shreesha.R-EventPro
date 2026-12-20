@@ -1,0 +1,37 @@
+# ER Diagram – Hospital Patient Records
+
+PATIENT
+- PatientID (PK)
+- PatientName
+- PatientAddress
+
+DEPARTMENT
+- DepartmentID (PK)
+- DepartmentName
+
+DOCTOR
+- DoctorID (PK)
+- DoctorName
+- DepartmentID (FK)
+
+VISIT
+- VisitID (PK)
+- PatientID (FK)
+- DoctorID (FK)
+- VisitDate
+- Diagnosis
+- Prescription
+- ClinicalNotes
+- Status
+
+BILLING
+- BillID (PK)
+- VisitID (FK)
+- BillAmount
+
+## Relationships
+
+- Patient 1 : Many Visits
+- Doctor 1 : Many Visits
+- Department 1 : Many Doctors
+- Visit 1 : 1 Billing (assumed one bill per visit)

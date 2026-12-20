@@ -1,0 +1,46 @@
+
+SUPPLIERS
+----------
+SupplierID (PK)
+SupplierName
+SupplierPhone
+     |
+     | 1
+     |------< Many
+     |
+PRODUCTS
+--------
+SKU (PK)
+ProductName
+CategoryID (FK)
+SupplierID (FK)
+ReorderLevel
+     |
+     | 1
+     |------< Many
+     |
+INVENTORY
+---------
+InventoryID (PK)
+SKU (FK)
+WarehouseID (FK)
+Quantity
+     |
+     | Many
+     |------ 1
+     |
+WAREHOUSES
+----------
+WarehouseID (PK)
+WarehouseName
+
+
+CATEGORIES
+----------
+CategoryID (PK)
+CategoryName
+     |
+     | 1
+     |------< Many
+     |
+PRODUCTS
